@@ -10,7 +10,7 @@ const PageLayout = (props: PageLayoutProps) => {
     <div
       className={cn(
         "container mx-auto max-w-screen-xl px-2 pt-2 flex flex-col h-full",
-        className,
+        className
       )}
     >
       {children}
@@ -60,7 +60,7 @@ const PageLayoutFooter = (props: PageLayoutProps) => {
     <div
       className={cn(
         "w-full flex mt-auto justify-center h-[66px] z-10",
-        className,
+        className
       )}
     >
       {children}

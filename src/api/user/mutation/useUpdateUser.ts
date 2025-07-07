@@ -8,6 +8,6 @@ export const useUpdateSetting = () => {
       //mutation here
       await pb;
     },
-    onSuccess: () => {},
+    onSuccess: () => {}
   });
 };

@@ -6,9 +6,9 @@ export const useUserDetail = (userId?: string) => {
   return useQuery({
     queryKey: ["user-detail", userId],
     queryFn: async () => {
-      const records = await pb.collection("users").getOne(userId);
-      return records[0];
+      const records = await pb.collection("users").getOne(userId!);
+      return records;
     },
-    enabled: !!userId,
+    enabled: !!userId
   });
 };

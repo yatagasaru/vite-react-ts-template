@@ -8,7 +8,7 @@ import "./index.css";
 import { Navigations } from "./navigations";
 
 const queryClient = new QueryClient({
-  defaultOptions: { queries: { retry: 1 } },
+  defaultOptions: { queries: { retry: 1 } }
 });
 
 createRoot(document.getElementById("root")!).render(
@@ -18,5 +18,5 @@ createRoot(document.getElementById("root")!).render(
         <Navigations />
       </QueryClientProvider>
     </AuthProvider>
-  </StrictMode>,
+  </StrictMode>
 );

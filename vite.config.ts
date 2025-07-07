@@ -8,10 +8,10 @@ const root = resolve(__dirname, ".");
 // https://vite.dev/config/
 export default defineConfig({
   build: {
-    outDir: "build",
+    outDir: "build"
   },
   server: {
-    port: 3000,
+    port: 3000
   },
   plugins: [react(), tailwindcss()],
   resolve: {
@@ -25,7 +25,7 @@ export default defineConfig({
       "@pages": resolve(root, "/src/pages"),
       "@hooks": resolve(root, "/src/hooks"),
       "@typings": resolve(root, "/src/typings"),
-      "@api": resolve(root, "/src/api"),
-    },
-  },
+      "@api": resolve(root, "/src/api")
+    }
+  }
 });

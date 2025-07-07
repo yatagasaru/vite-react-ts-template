@@ -8,25 +8,25 @@ type WindowSize = {
 const useWindowSize = (extraElement?: string) => {
   const [windowSize, setWindowSize] = useState<WindowSize>({
     width: undefined,
-    height: undefined,
+    height: undefined
   });
   const [elementSize, setElementSize] = useState<WindowSize>({
     width: undefined,
-    height: undefined,
+    height: undefined
   });
 
   useEffect(() => {
     const onResize = () => {
       setWindowSize({
         width: window.innerWidth,
-        height: window.innerHeight,
+        height: window.innerHeight
       });
       if (extraElement) {
         const el = document.querySelector(extraElement);
         if (el) {
           setElementSize({
             width: el.clientWidth,
-            height: el.clientHeight,
+            height: el.clientHeight
           });
         }
       }
@@ -41,7 +41,7 @@ const useWindowSize = (extraElement?: string) => {
 
   return {
     windowSize,
-    elementSize,
+    elementSize
   };
 };
 
