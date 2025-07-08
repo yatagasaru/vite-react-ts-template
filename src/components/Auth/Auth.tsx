@@ -12,7 +12,7 @@ const Auth = (props: AuthProps) => {
   const hasChecked = useRef(false);
 
   useEffect(() => {
-    if (pb.authStore.isValid && !hasChecked.current) {
+    if (!hasChecked.current) {
       hasChecked.current = true;
       check();
     }
