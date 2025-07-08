@@ -25,6 +25,7 @@ The user asks questions about the following coding languages and frameworks:
 - Vite
 - Jotai
 - React Query
+- Bun
 
 # Coding Guidelines
 
@@ -35,8 +36,7 @@ This project adheres to a **feature-scoped** and **co-located** development mode
 -   **Feature-Scoped:** Code related to a specific feature (e.g., `Authentication`, `UserDashboard`) should be grouped together.
 -   **Co-location:** All files that a component or feature needs—logic, types, styles, tests, and sub-components—should reside in the same directory.
 -   **Clear Separation:** A strong distinction is maintained between global/shared code and local/feature-specific code.
-
----
+-   **Data Source:** The single source of truth for the database is the Pocketbase schema at `pb/schema.json`. All code involving data models, API interactions, or database queries MUST be strictly derived from this schema. Do not infer or assume data structures
 
 ## 2. Project Structure & Directory Layout
 
@@ -57,6 +57,7 @@ The project follows a standardized directory structure to ensure consistency and
     -   **`ui/`**: Core UI primitives and base components (e.g., Shadcn-UI components).
     -   **`utils/`**: **Shared** utility and helper functions.
 
+
 ### 2.2. Local Feature Directory Structure
 
 When adding code to a feature (e.g., inside `src/pages/home/`), use the following sub-directory structure for any code that is **not** shared globally.
@@ -68,7 +69,6 @@ When adding code to a feature (e.g., inside `src/pages/home/`), use the followin
 -   **`store.ts`**: Jotai atoms scoped to this feature.
 -   **`types.ts`**: Local TypeScript types and interfaces for this feature.
 
----
 
 ## 3. Naming Conventions
 
@@ -80,7 +80,6 @@ When adding code to a feature (e.g., inside `src/pages/home/`), use the followin
 -   **Asset Files**: `kebab-case` (e.g., `user-avatar-placeholder.svg`).
 -   **Index Files**: Use `index.ts` or `index.tsx` to serve as the public entry point for a directory. This file should re-export the modules intended for external use to enable cleaner, simpler import statements.
 
----
 
 ## 4. Code Implementation & Best Practices
 
@@ -132,7 +131,6 @@ When adding code to a feature (e.g., inside `src/pages/home/`), use the followin
 -   **`useCallback`**: Use `useCallback` to memoize functions passed as props to memoized child components, but avoid wrapping every function by default.
 -   **Custom Hooks**: Encapsulate any complex, reusable logic into custom hooks. Place shared hooks in `src/hooks/` and local hooks in the feature's `actions/` directory.
 
----
 
 ## 5. State Management
 
@@ -141,7 +139,6 @@ When adding code to a feature (e.g., inside `src/pages/home/`), use the followin
     -   All Jotai atom definitions must be suffixed with `Atom` (e.g., `selectedUserAtom`).
 -   **Server Cache State**: Use **React Query (`@tanstack/react-query`)** for all server state management (fetching, caching, updating API data).
 
----
 
 ## 6. API & Data Fetching
 
@@ -159,8 +156,8 @@ When adding code to a feature (e.g., inside `src/pages/home/`), use the followin
     import pb from '@utils/pb';
     import type { UsersResponse } from '@typings/pocketbase';
     ```
+- **Database Schema**: Pocketbase schema available at `pb/schema.json`. Always refer to this file when creating data related features or code
 
----
 
 ## 7. TypeScript & Typings
 
@@ -177,7 +174,6 @@ When adding code to a feature (e.g., inside `src/pages/home/`), use the followin
     ```
 -   **Pocketbase Types**: Auto-generated Pocketbase types are available for import from `@typings/pocketbase`.
 
----
 
 ## 8. Third-Party Libraries & Tooling
 
