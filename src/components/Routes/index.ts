@@ -1,2 +1,2 @@
-export * from "./NavigationRoute";
+export * from "./AuthenticationRoute";
 export * from "./ProtectedRoute";
