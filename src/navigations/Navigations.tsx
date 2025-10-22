@@ -11,8 +11,10 @@ const Navigations = () => {
   return (
     <BrowserRouter>
       <Layout>
-        <Routes>{homeRoutes}</Routes>
-        <Routes>{loginRoutes}</Routes>
+        <Routes>
+          {homeRoutes}
+          {loginRoutes}
+        </Routes>
       </Layout>
     </BrowserRouter>
   );
