@@ -6,7 +6,9 @@ import type { PageLayoutProps, PageLayoutScrollableProps } from "./types";
 const PageLayout = (props: PageLayoutProps) => {
   const { className, children } = props;
 
-  return <div className={cn("flex-col h-full", className)}>{children}</div>;
+  return (
+    <div className={cn("flex flex-col h-full", className)}>{children}</div>
+  );
 };
 
 const PageLayoutScrollable = (props: PageLayoutScrollableProps) => {
