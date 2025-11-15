@@ -18,3 +18,10 @@ export type PageLayoutScrollableProps = PageLayoutProps & {
   errorText?: string;
   errorIcon?: ReactNode;
 };
+
+export type LayoutContextType = {
+  headerContent: ReactNode | null;
+  hideNavigationBar: boolean;
+  setHeaderContent: (content: ReactNode | null) => void;
+  setHideNavigationBar: (value: boolean) => void;
+};
