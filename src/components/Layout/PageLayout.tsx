@@ -1,3 +1,5 @@
+import { Bug, FishSymbol, LoaderPinwheel } from "lucide-react";
+
 import { ScrollArea } from "@ui/scroll-area";
 import { cn } from "@utils/cn";
 
@@ -12,35 +14,75 @@ const PageLayout = (props: PageLayoutProps) => {
 };
 
 const PageLayoutScrollable = (props: PageLayoutScrollableProps) => {
-  const { isEmpty, isLoading, emptyIcon, emptyTitle, emptyText, children } =
-    props;
+  const {
+    isLoading,
+    loadingText,
+    isEmpty,
+    emptyIcon,
+    emptyTitle,
+    emptyText,
+    isError,
+    errorIcon,
+    errorText,
+    errorTitle,
+    children
+  } = props;
+
+  if (isError) {
+    return (
+      <div className="h-full w-full flex justify-center items-center">
+        <div className="gap-y-2 flex flex-col items-center">
+          {errorIcon || <Bug size={60} className=" text-red-400" />}
+          {errorTitle && (
+            <div
+              className={cn(
+                "text-red-400 font-bold text-lg",
+                errorText && "mt-4"
+              )}
+            >
+              {errorTitle}
+            </div>
+          )}
+          <div className=" text-red-400">{errorText}</div>
+        </div>
+      </div>
+    );
+  }
 
   if (isLoading) {
     return (
-      <div className="h-full w-full flex justify-center items-center bg-neutrals-20">
-        <div className="space-y-2">
-          <img width={100} src="/assets/images/doggo-loading.gif" />
-          <div className="text-center animate-pulse text-gray-400">
-            Loading...
-          </div>
+      <div className="h-full w-full flex justify-center items-center">
+        <div className="gap-y-2 flex flex-col items-center">
+          <LoaderPinwheel className="animate-spin text-neutral-500" />
+          <div className="animate-pulse text-neutral-500">{loadingText}</div>
         </div>
       </div>
     );
   }
 
-  if (isEmpty === true) {
+  if (isEmpty) {
     return (
-      <div className="h-full flex flex-col justify-center bg-neutrals-20 gap-y-2">
-        <div className="w-full flex justify-center">{emptyIcon}</div>
-        <div className="text-center mt-lg">
-          <p className="text-primary font-bold">{emptyTitle}</p>
-          <p className="mt-sm text-primary">{emptyText}</p>
+      <div className="h-full w-full flex justify-center items-center">
+        <div className="gap-y-2 flex flex-col items-center">
+          {emptyIcon || <FishSymbol size={60} className=" text-neutral-500" />}
+          {emptyTitle && (
+            <div
+              className={cn(
+                "text-neutral-500 font-bold text-lg",
+                emptyText && "mt-4"
+              )}
+            >
+              {emptyTitle}
+            </div>
+          )}
+          <div className=" text-neutral-500">{emptyText}</div>
         </div>
       </div>
     );
   }
+
   return (
-    <ScrollArea className={cn("bg-neutrals-20 w-full flex-1", props.className)}>
+    <ScrollArea className={cn("w-full flex-1", props.className)}>
       {children}
     </ScrollArea>
   );

@@ -7,9 +7,14 @@ export type PageLayoutProps = {
 };
 
 export type PageLayoutScrollableProps = PageLayoutProps & {
-  isEmpty?: boolean;
   isLoading?: boolean;
+  loadingText?: string;
+  isEmpty?: boolean;
   emptyTitle?: string;
   emptyText?: string;
   emptyIcon?: ReactNode;
+  isError?: boolean;
+  errorTitle?: string;
+  errorText?: string;
+  errorIcon?: ReactNode;
 };
