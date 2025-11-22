@@ -44,9 +44,7 @@ The project follows a standardized directory structure to ensure consistency and
 
 ### 2.1. Top-Level Directory Purpose
 
--   **`public/`**: Static assets that are served as-is by the web server (e.g., `favicon.ico`, `robots.txt`).
--   **`scripts/`**: Utility and automation scripts for the project (e.g., deployment, code generation).
--   **`src/`**: All application source code.
+-   **`client/`**: Front-end web application built with React, Vite, and TailwindCSS. Most of the directory layout rules below apply to code inside `client/src/`.
     -   **`api/`**: **Global** API logic (React Query hooks), grouped by feature.
     -   **`assets/`**: Static assets imported and processed by Vite (e.g., images, fonts).
     -   **`components/`**: **Shared** React components, reusable across multiple features.
@@ -56,6 +54,9 @@ The project follows a standardized directory structure to ensure consistency and
     -   **`typings/`**: **Global** TypeScript type definitions.
     -   **`ui/`**: Core UI primitives and base components (e.g., Shadcn-UI components).
     -   **`utils/`**: **Shared** utility and helper functions.
+-   **`services/`**: Back-end or worker processes written in Bun.
+-   **`pocketbase/`**: PocketBase backend and generated type definitions.
+-   **`shared/`**: Code that is shared between any of the workspaces (e.g., utilities or shared types).
 
 
 ### 2.2. Local Feature Directory Structure
@@ -137,7 +138,7 @@ When adding code to a feature (e.g., inside `src/pages/home/`), use the followin
 -   **Local Component State**: Use `useState` or `useReducer` for state confined to a single component.
 -   **Shared / Global State**: Use **Jotai** for state that needs to be shared across components, whether within a feature or globally.
     -   All Jotai atom definitions must be suffixed with `Atom` (e.g., `selectedUserAtom`).
--   **Server Cache State**: Use **React Query (`@tanstack/react-query`)** for all server state management (fetching, caching, updating API data).
+-   **Server Cache State**: Use **React Query (`@tanstack/react-query`)** for all server state management (fetching, caching, updating server data).
 
 
 ## 6. API & Data Fetching
@@ -151,12 +152,88 @@ When adding code to a feature (e.g., inside `src/pages/home/`), use the followin
         └── useUserDetail.ts
     ```
 -   **Implementation**: All data fetching must be done using React Query hooks.
--   **Pocketbase**: Use the pre-configured SDK instance imported from `@utils/pb`.
+-   **Pocketbase**: Use the pre-configured SDK instance imported from `@utils/pb`. The instance is exported as a **named** export `pb`.
     ```ts
-    import pb from '@utils/pb';
+    import { pb } from '@utils/pb';
     import type { UsersResponse } from '@typings/pocketbase';
     ```
 - **Database Schema**: Pocketbase schema available at `pb/schema.json`. Always refer to this file when creating data related features or code
+
+### 6.1. Global vs Local API Architecture
+
+**Global API Layer (in `src/api/`)**:
+- Focus solely on core API interaction and data fetching
+- Handle cache invalidation and query management
+- **DO NOT** include success/error callbacks for local use cases
+- **DO** include global concerns like logging and cache invalidation
+
+**Local Action Layer (in `src/pages/{feature}/actions/`)**:
+- Encapsulate business logic, form handling, and user workflows
+- Include navigation, success/error handling, and side effects
+- Create self-contained hooks for specific page use cases
+- **DO** handle local concerns like navigation and user feedback
+
+### 6.2. Action Hooks Pattern
+
+**Purpose**: Action hooks encapsulate complex user workflows and form logic in a self-contained manner.
+
+**Structure**:
+```
+src/pages/live-streams/actions/
+├── index.ts                     # Barrel export
+└── useCreateLiveStreamForm.ts   # Self-contained action hook
+```
+
+**Key Principles**:
+- **Self-Contained**: Include navigation, error handling, and success logic
+- **No External Props**: For page-specific hooks, handle all concerns internally
+- **Clean Interface**: Return only what the UI needs (data, handlers, loading states)
+- **Consistent Pattern**: Follow the established form handling pattern
+
+**Example Structure**:
+```typescript
+export const useCreateLiveStreamForm = () => {
+  // Internal state and hooks
+  const navigate = useNavigate();
+  const [formData, setFormData] = useState({...});
+  const mutation = useCreateLiveStream();
+
+  // Business logic
+  const handleSubmit = (e) => {
+    mutation.mutate(data, {
+      onSuccess: () => navigate(".."), // Self-contained navigation
+      onError: (error) => console.error(error) // Self-contained error handling
+    });
+  };
+
+  // Clean interface for UI
+  return {
+    formData,
+    isLoading: mutation.isPending,
+    handleInputChange,
+    handleSubmit
+  };
+};
+```
+
+**Page Component Usage**:
+```typescript
+const NewLiveStreamPage = () => {
+  // Clean, prop-free usage
+  const { formData, isLoading, handleInputChange, handleSubmit } =
+    useCreateLiveStreamForm();
+
+  return (
+    // Pure UI JSX
+  );
+};
+```
+
+**Benefits**:
+- **Separation of Concerns**: Global API = data fetching, Local Action = business logic
+- **Reusability**: Clean separation allows reuse of global API in different contexts
+- **Maintainability**: Each layer has a single, clear responsibility
+- **Testability**: Easy to test global API and local actions independently
 
 
 ## 7. TypeScript & Typings
@@ -187,3 +264,7 @@ When adding code to a feature (e.g., inside `src/pages/home/`), use the followin
 -   **Frameworks**: Use **Vitest** and **React Testing Library**.
 -   **File Location**: Test files must be co-located with the source file they are testing, using the `.test.tsx` suffix (e.g., `Button.test.tsx`).
 -   **Focus**: Write tests that verify user behavior and component functionality, not internal implementation details.
+
+### 8.3. Bun
+-   **Package Manager**: This project uses **Bun** as the exclusive package manager and runtime. All package management commands (`install`, `add`, `remove`, `run`) must be executed using `bun`.
+-   **DO NOT USE NPM or YARN**: To maintain consistency and avoid dependency conflicts, do not use `npm` or `yarn` for any package management tasks.
