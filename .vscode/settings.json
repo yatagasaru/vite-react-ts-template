@@ -1,13 +1,18 @@
 {
   "editor.tabSize": 2,
-  "editor.formatOnSave": false,
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  },
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit"
   },
   "eslint.codeActionsOnSave.mode": "all",
   "editor.bracketPairColorization.enabled": true,
-  "editor.guides.bracketPairs":"active",
-  "files.associations": {"*.css": "tailwindcss"},
+  "editor.guides.bracketPairs": "active",
+  "files.associations": { "*.css": "tailwindcss" },
   "editor.quickSuggestions": {
     "strings": true
   }

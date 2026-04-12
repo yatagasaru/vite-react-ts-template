@@ -17,6 +17,6 @@
       "@hooks/*": ["src/hooks/*"],
       "@typings/*": ["src/typings/*"],
       "@api/*": ["src/api/*"]
-    },
+    }
   }
 }

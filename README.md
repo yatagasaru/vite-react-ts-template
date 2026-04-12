@@ -54,6 +54,7 @@ bun install
 ```
 
 ### Pocketbase
+
 1. [Download the Pocketbase binary](https://pocketbase.io/docs/) for your OS.
 2. Place the downloaded binary inside the `pb/` directory at the project root.
 3. Create a `.env.local` file (if it doesn’t exist) and add your Pocketbase credentials.
@@ -91,9 +92,9 @@ For full conventions, see [`CONVENTIONS.md`](CONVENTIONS.md).
 
 - `bun add-component <shadcn-component-name>` to install Shadcn-UI component
 - All base UI primitives are in `src/ui/` (Shadcn-UI).
-- Import using the alias:  
+- Import using the alias:
   ```ts
-  import { Button } from '@ui/button';
+  import { Button } from "@ui/button";
   ```
 - Use TailwindCSS for layout and styling.
 

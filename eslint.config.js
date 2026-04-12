@@ -1,35 +1,32 @@
-import js from '@eslint/js'
-import globals from 'globals'
-import reactHooks from 'eslint-plugin-react-hooks'
-import reactRefresh from 'eslint-plugin-react-refresh'
-import tseslint from 'typescript-eslint'
-import prettier from "eslint-plugin-prettier";
-import eslintPluginPrettierRecommended from "eslint-plugin-prettier/recommended";
+import js from "@eslint/js";
+import globals from "globals";
+import reactHooks from "eslint-plugin-react-hooks";
+import reactRefresh from "eslint-plugin-react-refresh";
+import tseslint from "typescript-eslint";
+import prettierConfig from "eslint-config-prettier";
 import react from "eslint-plugin-react";
 import erasableSyntaxOnly from "eslint-plugin-erasable-syntax-only";
 
 export default tseslint.config(
   {
-    ignores: ["src/typings/pocketbase.ts", "build", "pb"],
+    ignores: ["src/typings/pocketbase.ts", "build", "pb"]
   },
   {
     settings: { react: { version: "detect" } },
     extends: [
       js.configs.recommended,
       ...tseslint.configs.recommended,
-      eslintPluginPrettierRecommended,
       erasableSyntaxOnly.configs.recommended
     ],
-    files: ['**/*.{ts,tsx}'],
+    files: ["**/*.{ts,tsx}"],
     languageOptions: {
       ecmaVersion: 2020,
-      globals: globals.browser,
+      globals: globals.browser
     },
     plugins: {
-      'react-hooks': reactHooks,
-      'react-refresh': reactRefresh,
-      react,
-      prettier
+      "react-hooks": reactHooks,
+      "react-refresh": reactRefresh,
+      react
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
@@ -37,46 +34,9 @@ export default tseslint.config(
         "warn",
         { allowConstantExport: true }
       ],
-      "prettier/prettier": "error",
       "arrow-body-style": "off",
       "prefer-arrow-callback": "off",
       "react-hooks/rules-of-hooks": "warn",
-      "max-len": [
-        "error",
-        {
-          code: 210,
-          tabWidth: 2,
-          comments: 80,
-          ignoreComments: true,
-          ignoreTrailingComments: true,
-          ignoreUrls: true,
-          ignoreStrings: true,
-          ignoreTemplateLiterals: true,
-          ignoreRegExpLiterals: true
-        }
-      ],
-      "array-bracket-spacing": ["error", "never"],
-      "object-curly-spacing": ["warn", "always"],
-      "space-before-function-paren": [
-        "error",
-        {
-          anonymous: "always",
-          named: "never",
-          asyncArrow: "always"
-        }
-      ],
-      "semi-spacing": ["error"],
-      "space-unary-ops": [
-        "error",
-        {
-          words: true,
-          nonwords: false
-        }
-      ],
-      "computed-property-spacing": ["error", "never"],
-      "keyword-spacing": ["error"],
-      semi: ["warn", "always"],
-      "no-mixed-spaces-and-tabs": ["error", "smart-tabs"],
       "no-use-before-define": [0],
       "react/no-deprecated": [1],
       "react/no-typos": [1],
@@ -100,4 +60,23 @@ export default tseslint.config(
       "@typescript-eslint/no-unused-vars": ["warn"]
     }
   },
-)
+  prettierConfig,
+  {
+    rules: {
+      "max-len": [
+        "error",
+        {
+          code: 210,
+          tabWidth: 2,
+          comments: 80,
+          ignoreComments: true,
+          ignoreTrailingComments: true,
+          ignoreUrls: true,
+          ignoreStrings: true,
+          ignoreTemplateLiterals: true,
+          ignoreRegExpLiterals: true
+        }
+      ]
+    }
+  }
+);
