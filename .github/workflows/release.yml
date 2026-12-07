@@ -1,0 +1,36 @@
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write # create the GitHub release
+  packages: write # push the image to ghcr
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # changelog.use: git needs full history and the previous tag
+          fetch-depth: 0
+      - uses: jdx/mise-action@v5
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install client deps
+        run: mise run install:client # mise-action installs pinned tools, not package deps
+      - name: Build client SPA
+        run: sh server/scripts/release-client.sh
+      - name: Release
+        # --skip=validate: the client build dirties the tracked pb_public placeholder
+        # by design (embed needs the real SPA at compile time); checkout@tag already
+        # guarantees tag-on-HEAD, which is the other thing validate checks
+        run: mise x -- goreleaser release --clean --skip=validate
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

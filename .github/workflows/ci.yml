@@ -1,0 +1,76 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+      - name: Install client dependencies
+        run: mise run install:client
+      - name: Build server
+        run: cd server && mise x -- go build -o bin/app .
+      - name: Start server
+        run: |
+          mkdir -p .tmp
+          ./server/bin/app serve --http=127.0.0.1:8090 --dir=.tmp/ci-data > .tmp/server.log 2>&1 &
+          echo $! > .tmp/server.pid
+      - name: Wait for /api/health
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8090/api/health; then exit 0; fi
+            sleep 1
+          done
+          echo "server did not become healthy" >&2
+          tail -50 .tmp/server.log || true
+          exit 1
+      - name: Create ephemeral superuser
+        # fixed literal password is safe: the server binds 127.0.0.1 inside an
+        # ephemeral runner and the data dir is thrown away with the job
+        run: ./server/bin/app superuser upsert ci@app.local ci-local-password --dir=.tmp/ci-data
+      - name: Generate PocketBase types
+        working-directory: client
+        env:
+          PB_TYPEGEN_URL: http://127.0.0.1:8090
+          PB_TYPEGEN_EMAIL: ci@app.local
+          PB_TYPEGEN_PASSWORD: ci-local-password
+        run: mise x -- bun run dbgen
+      - name: Lint and test
+        run: mise run lint && mise run test
+      - name: Stop server
+        if: always()
+        run: kill "$(cat .tmp/server.pid)" 2>/dev/null || true
+
+  docker-smoke:
+    # master-push only: the from-source image path is invisible to the release
+    # pipeline and to lint/test - exercise it so it cannot rot silently
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build source image
+        run: docker build -f server/Dockerfile --target source -t app-smoke .
+      - name: Smoke test
+        run: |
+          docker run -d --name app-smoke -p 8090:8090 app-smoke
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8090/api/health; then exit 0; fi
+            sleep 2
+          done
+          echo "container did not become healthy" >&2
+          docker logs app-smoke
+          exit 1
+      - name: Cleanup
+        if: always()
+        run: docker rm -f app-smoke > /dev/null 2>&1 || true

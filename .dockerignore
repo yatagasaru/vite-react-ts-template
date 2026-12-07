@@ -1,0 +1,60 @@
+# General
+.git
+.gitignore
+.vscode
+lefthook.yml
+mise.toml
+
+Dockerfile
+README.md
+LICENSE
+*.md
+
+# compose files are host orchestration, not build inputs
+docker-compose*.yml
+
+# Node/Bun artifacts
+node_modules
+**/node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+**/*.log
+
+# OS/editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Build outputs (we rebuild inside docker)
+client/build
+client/dist
+# dev-built Go binary (server/Dockerfile compiles its own)
+server/bin
+# stray Go build artifacts (plain `go build ./...` writes ./server into server/)
+server/server
+server/app
+# locally-built SPA would embed stale assets into the binary; keep the placeholder
+server/pb_public/*
+!server/pb_public/index.html
+
+# PocketBase data: use runtime volume instead
+pb_data
+**/pb_data
+
+# env files hold creds (client/.env = PB_TYPEGEN_*) - never in a build context
+**/.env
+**/.env*.local
+# generated migrations are local scratch; keep the tracked placeholder
+server/dev_migrations/*
+!server/dev_migrations/.gitkeep
+# generated types: the client stage always builds against its own dummy stub
+client/src/typings/pocketbase.ts
+
+# Cache
+.cache
+.tmp
+.tmp/*

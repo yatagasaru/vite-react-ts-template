@@ -1,0 +1,36 @@
+version: 2
+project_name: app
+
+builds:
+  - main: .
+    dir: server
+    binary: app
+    env: [CGO_ENABLED=0]
+    ldflags: ["-s -w -X main.version={{.Version}}"]
+    targets: [linux_amd64, linux_arm64, darwin_amd64, darwin_arm64, windows_amd64]
+
+archives:
+  - formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+
+checksum:
+  algorithm: sha256
+
+changelog:
+  use: git
+  abbrev: 7
+  filters:
+    exclude: ['^docs?:', '^test:', '^chore:', 'Merge pull request', 'Merge branch']
+
+dockers_v2:
+  - dockerfile: server/Dockerfile
+    # dockers_v2's context holds binaries under $TARGETPLATFORM/ - that is the
+    # release-goreleaser exit; `release` expects the binary at the context root
+    flags: ["--target=release-goreleaser"]
+    images: [ghcr.io/owner/app]
+    tags: ["{{ .Tag }}", "latest"]
+    platforms: [linux/amd64, linux/arm64]
+    labels:
+      org.opencontainers.image.source: https://github.com/owner/app

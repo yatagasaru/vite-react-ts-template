@@ -1,0 +1,11 @@
+services:
+  app:
+    # local build from source - the Dockerfile's default `source` exit;
+    # stamped dev images: --build-arg VERSION=$(git describe --tags --always --dirty)
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+      target: source
+    ports: ["8090:8090"]
+    volumes: ["./pb_data:/app/pb_data"]
+    restart: unless-stopped

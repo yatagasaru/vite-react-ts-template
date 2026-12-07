@@ -1,0 +1,9 @@
+services:
+  app:
+    # production: pulls the published multi-arch image.
+    # Pin a version tag (ghcr.io/owner/app:v0.1.0) instead of latest for prod.
+    image: ghcr.io/owner/app:latest
+    container_name: app
+    ports: ["8090:8090"]
+    volumes: ["./pb_data:/app/pb_data"]
+    restart: unless-stopped
