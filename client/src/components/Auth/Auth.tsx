@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef } from "react";
 import { jwtDecode } from "jwt-decode";
 import { useInterval } from "usehooks-ts";
 
-import pb from "@utils/pb";
+import { pb } from "@utils/pb";
 
 import type { AuthProps } from "./types";
 

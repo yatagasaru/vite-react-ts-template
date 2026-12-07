@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 
-import pb from "@utils/pb";
+import { pb } from "@utils/pb";
 
 export const useUserDetail = (userId?: string) => {
   return useQuery({

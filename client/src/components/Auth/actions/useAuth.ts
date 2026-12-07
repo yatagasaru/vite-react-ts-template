@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ClientResponseError } from "pocketbase";
 
-import pb from "@utils/pb";
+import { pb } from "@utils/pb";
 
 import { useAuthContext } from "../AuthContext";
 

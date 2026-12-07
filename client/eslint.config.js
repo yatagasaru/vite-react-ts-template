@@ -9,7 +9,7 @@ import erasableSyntaxOnly from "eslint-plugin-erasable-syntax-only";
 
 export default tseslint.config(
   {
-    ignores: ["src/typings/pocketbase.ts", "build", "pb"]
+    ignores: ["src/typings/pocketbase.ts", "build"]
   },
   {
     settings: { react: { version: "detect" } },

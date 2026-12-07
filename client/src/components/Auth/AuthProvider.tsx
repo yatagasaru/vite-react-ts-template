@@ -1,7 +1,7 @@
 import { type ReactNode, useMemo, useState } from "react";
 import type { RecordModel } from "pocketbase";
 
-import pb from "@utils/pb";
+import { pb } from "@utils/pb";
 import { AuthContext } from "./AuthContext";
 import Auth from "./Auth";
 

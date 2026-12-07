@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 
-import pb from "@utils/pb";
+import { pb } from "@utils/pb";
 
 export const useUpdateSetting = () => {
   return useMutation({
