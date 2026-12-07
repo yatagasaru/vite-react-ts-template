@@ -13,7 +13,7 @@ const LayoutProvider = ({ children }: LayoutProviderProps) => {
     null
   );
   const [hideNavigationBar, setHideNavigationBar] = useState(false);
-  const NavigationBarTeleport = createTeleporter();
+  const [NavigationBarTeleport] = useState(() => createTeleporter());
 
   return (
     <LayoutContext.Provider

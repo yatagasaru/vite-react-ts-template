@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { Teleporter } from "react-teleporter";
 
 export type PageLayoutProps = {
   className?: string;
@@ -20,8 +21,9 @@ export type PageLayoutScrollableProps = PageLayoutProps & {
 };
 
 export type LayoutContextType = {
-  headerContent: ReactNode | null;
+  NavigationBarTeleport: Teleporter;
+  newNavigationBar: ReactNode | null;
   hideNavigationBar: boolean;
-  setHeaderContent: (content: ReactNode | null) => void;
+  setNewNavigationBar: (content: ReactNode | null) => void;
   setHideNavigationBar: (value: boolean) => void;
 };

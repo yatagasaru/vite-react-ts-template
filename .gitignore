@@ -37,3 +37,6 @@ lerna-debug.log*
 
 # pocketbase data
 pb_data
+
+#private tooling
+docs/plans
