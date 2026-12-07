@@ -1,0 +1,8 @@
+bin/
+/server
+/app
+/dev_migrations/*
+!/dev_migrations/.gitkeep
+/pb_public/*
+!/pb_public/index.html
+pb_data/
