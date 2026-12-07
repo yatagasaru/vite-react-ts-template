@@ -1,0 +1,20 @@
+pre-commit:
+  parallel: true
+  jobs:
+    - name: go format & lint
+      root: "server/"
+      glob: "*.go"
+      run: gofmt -w {staged_files} && go vet ./... && golangci-lint run --new-from-rev=HEAD
+      stage_fixed: true
+
+    - name: client lint & format
+      root: "client/"
+      glob: "*.{ts,tsx,js,jsx}"
+      run: bunx eslint --fix {staged_files} && bunx prettier --write {staged_files}
+      stage_fixed: true
+
+    - name: client format
+      root: "client/"
+      glob: "*.{json,css,md,html}"
+      run: bunx prettier --write {staged_files}
+      stage_fixed: true

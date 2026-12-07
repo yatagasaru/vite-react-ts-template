@@ -1,0 +1,99 @@
+[tools]
+bun = "1.4.2"
+go = "1.27"
+golangci-lint = "2.15.0"
+goreleaser = "2.20"
+lefthook = "2.2.3"
+
+[tasks.install]
+depends = ["install:client", "install:hooks"]
+
+[tasks."install:client"]
+dir = "client"
+run = "mise x -- bun install"
+
+[tasks."install:hooks"]
+run = "mise x -- lefthook install"
+
+[tasks.dev]
+depends = ["dev:client", "dev:db"]
+
+[tasks."dev:client"]
+dir = "client"
+run = "mise x -- bun run dev"
+
+[tasks."dev:db"]
+dir = "server"
+run = "mise x -- go build -o bin/app . && ./bin/app serve --dir=pb_data"
+
+[tasks."db:generate"]
+dir = "server"
+run = "mise x -- sh scripts/db-generate.sh"
+
+[tasks.dbgen]
+dir = "client"
+run = "mise x -- bun run dbgen"
+
+[tasks.build]
+dir = "client"
+run = "mise x -- bun run build"
+
+[tasks."build:release"]
+dir = "server"
+run = "mise x -- sh scripts/build-release.sh"
+
+[tasks."release:snapshot"]
+dir = "server"
+run = "mise x -- sh scripts/release-snapshot.sh"
+
+[tasks.lint]
+depends = ["lint:client", "lint:server"]
+
+[tasks."lint:client"]
+dir = "client"
+run = "mise x -- bun run lint"
+
+[tasks."lint:server"]
+depends = ["format:check:server"]
+dir = "server"
+run = "mise x -- go vet ./... && mise x -- golangci-lint run"
+
+[tasks.format]
+depends = ["format:client", "format:server"]
+
+[tasks."format:client"]
+dir = "client"
+run = "mise x -- bun run format"
+
+[tasks."format:server"]
+dir = "server"
+run = "mise x -- gofmt -w ."
+
+[tasks."format:check"]
+depends = ["format:check:client", "format:check:server"]
+
+[tasks."format:check:client"]
+dir = "client"
+run = "mise x -- bun run format:check"
+
+[tasks."format:check:server"]
+dir = "server"
+run = '''
+out=$(mise x -- gofmt -l .)
+[ -z "$out" ] || { printf '%s\n' "$out"; exit 1; }
+'''
+
+[tasks.type-check]
+dir = "client"
+run = "mise x -- bun run type-check"
+
+[tasks.test]
+depends = ["test:client", "test:server"]
+
+[tasks."test:client"]
+dir = "client"
+run = "mise x -- bun run test"
+
+[tasks."test:server"]
+dir = "server"
+run = "mise x -- go test ./..."
